@@ -5,7 +5,7 @@ import url from 'url';
 import { mkdirRecursive, rmRecursive, tmpdir } from './compat.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
-const SEED_PATH = path.join(__dirname, '..', '..', '.cache');
+const SEED_PATH = path.join(__dirname, '..', '..', 'data');
 
 // A scratch folder under .tmp/ for one suite; the shipped seed must come out byte-identical.
 export default function useCache(suite: string): string {

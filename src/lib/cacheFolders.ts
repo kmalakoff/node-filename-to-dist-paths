@@ -1,6 +1,6 @@
 import path from 'path';
 import { homedir, isAbsolute } from '../compat.ts';
-import { CACHE_FORMAT, CACHE_NAME, CACHE_PATH } from '../constants.ts';
+import { CACHE_FORMAT, CACHE_NAME, SEED_PATH } from '../constants.ts';
 
 export interface CacheFolders {
   cachePath: string;
@@ -20,6 +20,6 @@ export function resolveHome(): string | null {
 
 export default function cacheFolders(cachePath: string | undefined, home: string | null | undefined): CacheFolders {
   if (cachePath) return { cachePath };
-  if (!home || !isAbsolute(home)) return { cachePath: CACHE_PATH, noHome: true };
-  return { cachePath: path.join(home, `.${CACHE_NAME}`, 'cache', CACHE_FORMAT), seedPath: CACHE_PATH };
+  if (!home || !isAbsolute(home)) return { cachePath: SEED_PATH, noHome: true };
+  return { cachePath: path.join(home, `.${CACHE_NAME}`, 'cache', CACHE_FORMAT), seedPath: SEED_PATH };
 }

@@ -32,7 +32,7 @@
   "types": "dist/cjs/index.d.ts",
   "files": [
     "dist",
-    ".cache"
+    "data"
   ],
   "scripts": {
     "build": "tsds build",

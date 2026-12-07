@@ -6,7 +6,7 @@ import validate from '../../../src/lib/validate.ts';
 import type { Dist } from '../../../src/types.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
-const SEED_PATH = path.join(__dirname, '..', '..', '..', '.cache');
+const SEED_PATH = path.join(__dirname, '..', '..', '..', 'data');
 
 describe('validate', () => {
   it('accepts the shipped seed and returns the body unchanged', () => {

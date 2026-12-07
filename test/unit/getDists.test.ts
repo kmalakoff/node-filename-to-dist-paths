@@ -8,9 +8,9 @@ describe('getDists', () => {
   const scratch = useCache('getDists');
 
   it('reads the shipped seed when the cachePath option names it', () => {
-    const dists = getDists({ cachePath: constants.CACHE_PATH });
+    const dists = getDists({ cachePath: constants.SEED_PATH });
     assert.ok(dists && dists.length > 0);
-    assert.ok(getDist('v20.0.0', { cachePath: constants.CACHE_PATH }));
+    assert.ok(getDist('v20.0.0', { cachePath: constants.SEED_PATH }));
   });
 
   it('returns null for an empty cachePath folder: that folder only, no seed', () => {
