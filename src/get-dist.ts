@@ -1,4 +1,4 @@
-import getDists from './getDists.ts';
+import getDists from './get-dists.ts';
 
 import type { Dist, DistsOptions } from './types.ts';
 

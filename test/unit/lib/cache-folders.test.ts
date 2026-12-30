@@ -1,7 +1,7 @@
 import assert from 'assert';
 import path from 'path';
 import { SEED_PATH } from '../../../src/constants.ts';
-import cacheFolders from '../../../src/lib/cacheFolders.ts';
+import cacheFolders from '../../../src/lib/cache-folders.ts';
 
 const HOME = path.resolve(path.sep, 'home', 'someone');
 

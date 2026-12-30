@@ -1,5 +1,5 @@
 import assert from 'assert';
-import fromFilename from '../../src/fromFilename.ts';
+import fromFilename from '../../src/from-filename.ts';
 
 describe('fromFilename', () => {
   it('maps a musl arch variant to a suffixed tarball, not a bare extension', () => {

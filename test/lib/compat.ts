@@ -9,6 +9,7 @@ import Module from 'module';
 import path from 'path';
 import url from 'url';
 
+// Use existing require in CJS, or createRequire in ESM (Node 12.2+)
 const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
@@ -22,7 +23,7 @@ export function rmRecursive(dir: string): void {
   safeRmSync(dir, { recursive: true, force: true });
 }
 
-// Native recursive mkdir from Node 10.12.0, mkdirp-classic below
+// Native fs.mkdirSync({ recursive }) from Node 10.12, mkdirp-classic below
 const nodeVersion = process.versions.node.split('.');
 const hasRecursiveMkdir = +nodeVersion[0] > 10 || (+nodeVersion[0] === 10 && +nodeVersion[1] >= 12);
 export function mkdirRecursive(dir: string): void {

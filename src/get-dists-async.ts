@@ -1,5 +1,5 @@
 import { DISTS_URL } from './constants.ts';
-import getCache from './lib/getCache.ts';
+import getCache from './lib/get-cache.ts';
 
 import type { Dist, DistsCallback, DistsOptions } from './types.ts';
 

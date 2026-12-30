@@ -1,4 +1,4 @@
-import getDistsAsync from './getDistsAsync.ts';
+import getDistsAsync from './get-dists-async.ts';
 
 import type { Dist, DistCallback, DistsOptions } from './types.ts';
 

@@ -1,6 +1,6 @@
 import Cache from 'fetch-json-cache';
 import type { Dist } from '../types.ts';
-import cacheFolders, { resolveHome } from './cacheFolders.ts';
+import cacheFolders, { resolveHome } from './cache-folders.ts';
 import validate from './validate.ts';
 
 export interface DistsCache {

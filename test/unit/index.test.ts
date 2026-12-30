@@ -1,11 +1,11 @@
 import assert from 'assert';
+import { getContent } from 'get-file-compat';
 import type { Dist } from 'node-filename-to-dist-paths';
 import fromFilename, { getDists } from 'node-filename-to-dist-paths';
-import getWithRetry from '../lib/retry.ts';
 
 const BASE = 'https://nodejs.org/dist/';
 
-// Fetches each major's published SHASUMS256.txt from nodejs.org, one request per spec.
+// Fetches each major's published SHASUMS256.txt from nodejs.org, one request per spec. A refused or failed request fails the test.
 describe('filename', () => {
   const dists = getDists();
   const majors: Record<string, boolean> = {};
@@ -14,8 +14,11 @@ describe('filename', () => {
     const { version, files } = dist;
 
     it(`${version} should find the paths`, (done) => {
-      getWithRetry(`${BASE}${version}/SHASUMS256.txt`, { retries: 5, delay: 1000, maxDelay: 16000, timeout: 10000 }, (err, body) => {
+      getContent(`${BASE}${version}/SHASUMS256.txt`, 'utf8', (err, result) => {
         if (err) return done(err);
+        const body = result?.content;
+        const statusCode = result?.statusCode;
+        if (statusCode === undefined || statusCode < 200 || statusCode >= 300) return done(new Error(`${version}: unexpected status code ${statusCode}`));
 
         const listed: Record<string, boolean> = Object.create(null);
         const lines = (body || '').split('\n');

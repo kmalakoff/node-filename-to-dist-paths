@@ -8,6 +8,12 @@ All notable changes to node-filename-to-dist-paths are documented here.
 
 - Importing the ES module build from node -e, node -p or a script piped to Node no longer resolves files and dependencies from the current directory (or crashes); it now behaves as it does from a script file.
 
+## [1.9.2] - 2026-12-07
+
+### Changed
+
+- The release list shipped with the package moved from its `.cache` folder to `data`. `constants.CACHE_PATH` now points there and is deprecated in favor of the new `constants.SEED_PATH`.
+
 ## [1.9.0] - 2026-11-18
 
 ### Changed
